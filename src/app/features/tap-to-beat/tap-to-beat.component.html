@@ -1,0 +1,114 @@
+<div class="game-page">
+  <div class="top-bar">
+    <button type="button" class="back-btn" (click)="backToLevels()">&larr; Levels</button>
+    <div class="game-title">
+      <span aria-hidden="true">&#x23F1;&#xFE0F;</span>
+      Tap to the Beat
+      <app-info-button title="Tap to the Beat" [paragraphs]="infoParagraphs" />
+    </div>
+  </div>
+
+  @if (level(); as lvl) {
+    <div class="level-label">Level {{ lvl.id }} &middot; {{ lvl.title }} &middot; {{ lvl.bpm }} BPM</div>
+  }
+
+  <!-- Stats row -->
+  <div class="stats-row" @fadeSlideIn>
+    <app-stats-badge label="Streak" [value]="streak()" />
+    <app-stats-badge label="Best" [value]="bestStreak()" />
+    @if (taps().length > 0) {
+      <app-stats-badge label="Perfect" [value]="perfectCount()" />
+      <app-stats-badge label="Good" [value]="goodCount()" />
+      <app-stats-badge label="Miss" [value]="missCount()" />
+    }
+  </div>
+
+  <!-- Countdown display -->
+  @if (phase() === 'countdown') {
+    <div class="countdown-display" @fadeSlideIn>
+      <span class="countdown-number">{{ countdownBeat() }}</span>
+      <span class="countdown-label">Get ready&hellip;</span>
+    </div>
+  }
+
+  <!-- Beat progress bar -->
+  @if (phase() === 'playing') {
+    <div class="beat-progress">
+      @for (i of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]; track i) {
+        <div
+          class="beat-dot"
+          [class.active]="i === beatIndex()"
+          [class.done]="i < beatIndex()"
+          [class.accent]="i % 4 === 0"
+        ></div>
+      }
+    </div>
+  }
+
+  <!-- Accuracy HUD -->
+  @if (lastGrade() !== null && phase() === 'playing') {
+    <div class="accuracy-hud" [style.color]="gradeColor(lastGrade())">
+      <span class="accuracy-grade">
+        @switch (lastGrade()) {
+          @case ('perfect') { PERFECT }
+          @case ('good') { GOOD }
+          @case ('miss') { MISS }
+        }
+      </span>
+      @if (lastOffsetMs() !== null) {
+        <span class="accuracy-ms">{{ lastOffsetMs() }}ms</span>
+      }
+    </div>
+  }
+
+  <!-- Tap pad -->
+  <div class="tap-pad-container">
+    <button
+      type="button"
+      class="tap-pad"
+      [class.flash]="padFlash()"
+      [class.idle]="phase() === 'idle' || phase() === 'done'"
+      [class.grade-perfect]="lastGrade() === 'perfect' && phase() === 'playing'"
+      [class.grade-good]="lastGrade() === 'good' && phase() === 'playing'"
+      [class.grade-miss]="lastGrade() === 'miss' && phase() === 'playing'"
+      (click)="onPadClick()"
+    >
+      @if (phase() === 'idle') {
+        <span class="pad-text">TAP TO START</span>
+        <span class="pad-hint">or press Space</span>
+      } @else if (phase() === 'countdown') {
+        <span class="pad-text">GET READY</span>
+      } @else if (phase() === 'playing') {
+        <span class="pad-text">TAP</span>
+        <span class="pad-hint">Space</span>
+      } @else if (phase() === 'done') {
+        <span class="pad-text">ROUND OVER</span>
+        <span class="pad-hint">Tap to play again</span>
+      }
+    </button>
+  </div>
+
+  <!-- Results (shown when done) -->
+  @if (phase() === 'done') {
+    <div class="results" @fadeSlideIn>
+      <h2 class="results-title">Round Results</h2>
+      <div class="results-grid">
+        <div class="result-card perfect">
+          <span class="result-count">{{ perfectCount() }}</span>
+          <span class="result-label">Perfect</span>
+        </div>
+        <div class="result-card good">
+          <span class="result-count">{{ goodCount() }}</span>
+          <span class="result-label">Good</span>
+        </div>
+        <div class="result-card miss">
+          <span class="result-count">{{ missCount() }}</span>
+          <span class="result-label">Miss</span>
+        </div>
+      </div>
+      <p class="results-summary">
+        Accuracy: {{ accuracy() }}% &middot; Best streak: {{ bestStreak() }}
+      </p>
+    </div>
+  }
+</div>

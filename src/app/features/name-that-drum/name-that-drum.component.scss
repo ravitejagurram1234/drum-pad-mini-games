@@ -1,0 +1,191 @@
+:host { display: block; }
+
+.game-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.back-btn {
+  background: none;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+  &:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-text-secondary);
+  }
+}
+
+.game-title {
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.level-label {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-family: var(--font-mono);
+  margin-bottom: var(--spacing-lg);
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xl);
+}
+
+.play-area {
+  position: relative;
+}
+
+.play-section {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.status-text {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  min-height: 34px;
+}
+.status-correct { color: var(--color-success); }
+.status-wrong   { color: var(--color-error); }
+
+.replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 10px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+
+  &:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+    transform: translateY(-1px);
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--spacing-md);
+  transition: opacity var(--transition-normal);
+
+  &.disabled { pointer-events: none; }
+}
+
+.choice-btn {
+  --drum-color: var(--color-accent);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-lg) var(--spacing-md);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--drum-color) 15%, transparent) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    pointer-events: none;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--drum-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--drum-color) 30%, transparent);
+    &::before { opacity: 1; }
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &.correct {
+    border-color: var(--color-success);
+    background: color-mix(in srgb, var(--color-success) 12%, var(--color-surface));
+    box-shadow: 0 0 24px var(--color-success-glow);
+  }
+
+  &.wrong {
+    border-color: var(--color-error);
+    background: color-mix(in srgb, var(--color-error) 12%, var(--color-surface));
+    box-shadow: 0 0 24px var(--color-error-glow);
+  }
+}
+
+.choice-emoji {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.choice-label {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.choice-btn:hover:not(:disabled) .choice-label,
+.choice-btn.correct .choice-label,
+.choice-btn.wrong .choice-label {
+  color: var(--color-text-primary);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .choice-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+  }
+  .choice-btn {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+  .choice-emoji { font-size: 28px; }
+  .status-text { font-size: 18px; }
+  .game-title { font-size: 17px; }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .choice-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

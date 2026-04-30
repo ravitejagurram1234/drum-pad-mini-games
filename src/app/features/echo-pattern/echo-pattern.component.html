@@ -1,0 +1,64 @@
+<div class="game-page">
+  <div class="top-bar">
+    <button type="button" class="back-btn" (click)="backToLevels()">&larr; Levels</button>
+    <div class="game-title">
+      <span aria-hidden="true">&#x1F501;</span>
+      Echo the Pattern
+      <app-info-button title="Echo the Pattern" [paragraphs]="infoParagraphs" />
+    </div>
+  </div>
+
+  @if (level(); as lvl) {
+    <div class="level-label">Level {{ lvl.id }} &middot; {{ lvl.title }}</div>
+  }
+
+  <!-- Stats row -->
+  <div class="stats-row" @fadeSlideIn>
+    <app-stats-badge label="Length" [value]="sequence().length" />
+    <app-stats-badge label="Session best" [value]="sessionBest()" />
+    <app-stats-badge label="Level best" [value]="levelBest()" />
+  </div>
+
+  <!-- Status -->
+  <p class="status-text" @fadeSlideIn>{{ statusLabel() }}</p>
+
+  <!-- Drum pads -->
+  <div class="pad-area" [@shake]="isShaking()">
+    <div class="pad-grid" [class.disabled]="phase() === 'listening' || phase() === 'success'">
+      @for (pad of pads(); track pad.id; let i = $index) {
+        <button
+          type="button"
+          class="drum-pad"
+          [class.active]="activeKey() === pad.id"
+          [class.error]="errorKey() === pad.id"
+          [class.hint]="hintKey() === pad.id"
+          [style.--pad-color]="pad.color"
+          [disabled]="phase() === 'listening' || phase() === 'success'"
+          (click)="onPadPress(pad.id)"
+        >
+          <span class="pad-emoji">{{ pad.emoji }}</span>
+          <span class="pad-label">{{ pad.shortLabel }}</span>
+          <span class="pad-key">{{ padKeyLabel(i) }}</span>
+        </button>
+      }
+    </div>
+
+    @if (showBurst()) {
+      <app-success-burst />
+    }
+  </div>
+
+  <!-- Action buttons -->
+  <div class="action-row">
+    @if (canStart()) {
+      <button type="button" class="action-btn primary" (click)="start()">
+        &#x25B6; Start
+      </button>
+    }
+    @if (canReplay()) {
+      <button type="button" class="action-btn secondary" (click)="replaySequence()">
+        &#x1F50A; Replay Pattern
+      </button>
+    }
+  </div>
+</div>

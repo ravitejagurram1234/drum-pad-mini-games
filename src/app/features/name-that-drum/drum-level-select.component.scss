@@ -1,0 +1,103 @@
+:host { display: block; }
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: var(--spacing-lg);
+  transition: color var(--transition-fast);
+  &:hover { color: var(--color-text-primary); }
+}
+
+.page-header {
+  margin-bottom: var(--spacing-xl);
+}
+.page-header h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+.subtitle {
+  color: var(--color-text-secondary);
+  font-size: 16px;
+}
+
+.level-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.level-card {
+  --level-accent: var(--color-beginner);
+
+  position: relative;
+  display: block;
+  padding: var(--spacing-lg);
+  padding-left: calc(var(--spacing-lg) + 4px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-left: 4px solid var(--level-accent);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: var(--transition-normal);
+
+  &:hover {
+    transform: translateX(4px);
+    border-color: var(--level-accent);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+}
+
+.level-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--level-accent);
+  margin-bottom: var(--spacing-xs);
+}
+
+.level-pool {
+  float: right;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.level-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.level-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-family: var(--font-mono);
+  margin-bottom: var(--spacing-sm);
+}
+
+.level-desc {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.level-stats {
+  margin-top: var(--spacing-sm);
+}

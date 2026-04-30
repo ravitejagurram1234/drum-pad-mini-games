@@ -1,0 +1,70 @@
+<div class="game-page">
+  <div class="top-bar">
+    <button type="button" class="back-btn" (click)="backToLevels()">&larr; Levels</button>
+    <div class="game-title">
+      <span aria-hidden="true">&#x1F941;</span>
+      Name That Drum
+      <app-info-button title="Name That Drum" [paragraphs]="infoParagraphs" />
+    </div>
+  </div>
+
+  @if (level(); as lvl) {
+    <div class="level-label">Level {{ lvl.id }} &middot; {{ lvl.title }}</div>
+  }
+
+  <!-- Stats row -->
+  <div class="stats-row" @fadeSlideIn>
+    <app-stats-badge label="Streak" [value]="streak()" />
+    <app-stats-badge label="Best" [value]="bestStreak()" />
+    <app-stats-badge label="Accuracy" [value]="accuracy() + '%'" />
+    <app-stats-badge label="Score" [value]="correct() + '/' + total()" />
+  </div>
+
+  <!-- Play area -->
+  <div class="play-area" [@shake]="isShaking()">
+    <div class="play-section">
+      @if (phase() === 'playing') {
+        <p class="status-text">Listening&hellip;</p>
+      } @else if (phase() === 'awaiting') {
+        <p class="status-text">Which drum was that?</p>
+      } @else if (phase() === 'reveal-correct') {
+        <p class="status-text status-correct">&#x2714; Correct! {{ target()?.label }}</p>
+      } @else if (phase() === 'reveal-wrong') {
+        <p class="status-text status-wrong">&#x2718; It was {{ target()?.label }}</p>
+      } @else {
+        <p class="status-text">Loading&hellip;</p>
+      }
+
+      <button
+        type="button"
+        class="replay-btn"
+        (click)="replay()"
+        [disabled]="phase() === 'playing' || phase() === 'idle'"
+      >
+        &#x1F50A; Replay Sound
+      </button>
+    </div>
+
+    <!-- Multiple-choice grid -->
+    <div class="choice-grid" [class.disabled]="phase() !== 'awaiting'">
+      @for (choice of choices(); track choice.id) {
+        <button
+          type="button"
+          class="choice-btn"
+          [class.correct]="isCorrectChoice(choice)"
+          [class.wrong]="isWrongChoice(choice)"
+          [style.--drum-color]="choice.color"
+          [disabled]="phase() !== 'awaiting'"
+          (click)="pickAnswer(choice)"
+        >
+          <span class="choice-emoji">{{ choice.emoji }}</span>
+          <span class="choice-label">{{ choice.shortLabel }}</span>
+        </button>
+      }
+    </div>
+
+    @if (showBurst()) {
+      <app-success-burst />
+    }
+  </div>
+</div>
